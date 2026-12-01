@@ -1,0 +1,46 @@
+# Python 3.11. Versions are the ones the reported generations were produced with.
+#
+# There was no requirements file while the experiments ran; this one is pinned
+# from the environment that produced them, so it records that environment rather
+# than a minimal set someone has since verified.
+
+# Models and HTTP
+openai==2.6.1
+python-dotenv==1.2.1
+requests==2.32.5
+httpx==0.28.1
+
+# Planning: term ranking and the relevance score. planning_utils imports
+# scikit-learn at module level; torch and transformers only when BioBERT is first
+# needed (retrieval ranking), so a run needs them, while D, the workspace build
+# and the tests that import run.py do not.
+torch==2.9.1
+transformers==4.57.1
+scikit-learn==1.7.2
+numpy==1.26.4
+pandas==2.3.3
+tqdm==4.67.1
+
+# Retrieval and report assembly
+biopython==1.87
+Markdown==3.10.2
+networkx==3.5
+
+# tools/replay_r.py --dry-run counts tokens before spending on a replay
+tiktoken==0.12.0
+
+# The workspace build, added after the reported generations and pinned to the
+# versions it was tested with: workspace/build_data.py converts the STRING images
+# (Pillow), workspace/validate.py checks the schema (jsonschema). It also needs
+# Node.js for workspace/extract_vars.cjs, which pip does not install. The
+# curation itself (WorkspaceAgent, workspace/curate_v1.py) is standard library
+# plus the OpenAI client above.
+Pillow==12.3.0
+jsonschema==4.26.0
+
+# The gate, the state, the checkpoint, the journal, the document and the audit
+# of D are standard library only, so their tests run without any of the above.
+#
+# Not required on the current path: vllm (a lazy import in agents/Agent.py for a
+# local model) and mysql-connector-python (agents/utils/db_utils.py, legacy,
+# imported on use only).
