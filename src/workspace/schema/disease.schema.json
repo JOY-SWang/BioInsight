@@ -1,0 +1,2093 @@
+{
+  "$ref": "#/definitions/DiseaseWorkspace",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "Axis": {
+      "additionalProperties": false,
+      "properties": {
+        "balance": {
+          "additionalProperties": false,
+          "properties": {
+            "human": {
+              "additionalProperties": false,
+              "properties": {
+                "detail": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "detail"
+              ],
+              "type": "object"
+            },
+            "model": {
+              "additionalProperties": false,
+              "properties": {
+                "detail": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "detail"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "human",
+            "model"
+          ],
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "key": {
+          "$ref": "#/definitions/RichText"
+        },
+        "limitation": {
+          "type": "string"
+        },
+        "mechanismIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "pathwayIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "items": {
+            "$ref": "#/definitions/Tag"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "key",
+        "limitation",
+        "pathwayIds",
+        "mechanismIds",
+        "tags",
+        "balance"
+      ],
+      "type": "object"
+    },
+    "CandidateTarget": {
+      "additionalProperties": false,
+      "properties": {
+        "drugEvidence": {
+          "type": "string"
+        },
+        "drugIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "proteinId": {
+          "type": "string"
+        },
+        "theme": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tier": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "proteinId",
+        "theme",
+        "tier",
+        "evidence",
+        "drugEvidence",
+        "drugIds"
+      ],
+      "type": "object"
+    },
+    "Cohort": {
+      "additionalProperties": false,
+      "properties": {
+        "cases": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "controls": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "threshold": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "source",
+        "cases",
+        "controls",
+        "threshold"
+      ],
+      "type": "object"
+    },
+    "ContextNode": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "enum": [
+            "driver",
+            "outcome"
+          ],
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "title",
+        "subtitle",
+        "note"
+      ],
+      "type": "object"
+    },
+    "CurationInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "gate": {
+          "description": "Evidence-gate status of the curation (\"passed\" unless applied with --allow-failed-curation).",
+          "type": "string"
+        },
+        "generatedAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "method": {
+          "const": "generated",
+          "type": "string"
+        },
+        "model": {
+          "description": "Model or backend that answered the curation prompts.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prompts": {
+          "description": "Prompt version (etl/curation_prompts.py).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewed": {
+          "description": "false until a curator has reviewed the generated layer.",
+          "type": "boolean"
+        },
+        "source": {
+          "description": "The v1 report the layer was generated from.",
+          "type": "string"
+        },
+        "supplements": {
+          "description": "Reports of another run whose literature sections supplemented the v1 (e.g. an R3 v3 report); their units say so.",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "file": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "file",
+              "label",
+              "sha256"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "method",
+        "model",
+        "prompts",
+        "gate",
+        "reviewed",
+        "file",
+        "source",
+        "generatedAt"
+      ],
+      "type": "object"
+    },
+    "DiseaseIcon": {
+      "enum": [
+        "brain",
+        "joint",
+        "mind",
+        "pancreas",
+        "heart",
+        "neuron",
+        "stroke",
+        "rhythm",
+        "kidney",
+        "pressure",
+        "liver"
+      ],
+      "type": "string"
+    },
+    "DiseaseWorkspace": {
+      "additionalProperties": false,
+      "properties": {
+        "abbr": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "axes": {
+          "items": {
+            "$ref": "#/definitions/Axis"
+          },
+          "type": "array"
+        },
+        "candidates": {
+          "items": {
+            "$ref": "#/definitions/CandidateTarget"
+          },
+          "type": "array"
+        },
+        "category": {
+          "type": "string"
+        },
+        "cohort": {
+          "$ref": "#/definitions/Cohort"
+        },
+        "contextNodes": {
+          "items": {
+            "$ref": "#/definitions/ContextNode"
+          },
+          "type": "array"
+        },
+        "counts": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/WorkspaceCounts"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "drugs": {
+          "items": {
+            "$ref": "#/definitions/Drug"
+          },
+          "type": "array"
+        },
+        "endpoint": {
+          "description": "Exact UKB-PPP endpoint the run analysed.",
+          "type": "string"
+        },
+        "enrichment": {
+          "description": "Every enriched term of the run (pathways and other term types).",
+          "items": {
+            "$ref": "#/definitions/EnrichedTerm"
+          },
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/definitions/EvidenceLink"
+          },
+          "type": "array"
+        },
+        "gaps": {
+          "items": {
+            "$ref": "#/definitions/ResearchGap"
+          },
+          "type": "array"
+        },
+        "generatedAt": {
+          "type": "string"
+        },
+        "guide": {
+          "$ref": "#/definitions/ExplorerGuide",
+          "description": "Per-view hints and suggested starting points for the Mechanism Explorer."
+        },
+        "icon": {
+          "$ref": "#/definitions/DiseaseIcon"
+        },
+        "id": {
+          "type": "string"
+        },
+        "implications": {
+          "items": {
+            "$ref": "#/definitions/Implication"
+          },
+          "type": "array"
+        },
+        "interactions": {
+          "items": {
+            "$ref": "#/definitions/Interaction"
+          },
+          "type": "array"
+        },
+        "introduction": {
+          "description": "Introduction section of the workspace page (curated or taken from the narrative report).",
+          "items": {
+            "$ref": "#/definitions/IntroSection"
+          },
+          "type": "array"
+        },
+        "mechanisms": {
+          "items": {
+            "$ref": "#/definitions/Mechanism"
+          },
+          "type": "array"
+        },
+        "methods": {
+          "$ref": "#/definitions/MethodsInfo"
+        },
+        "name": {
+          "type": "string"
+        },
+        "overview": {
+          "$ref": "#/definitions/Overview"
+        },
+        "pathways": {
+          "description": "Pathways carried into the report (the \"displayed\" top terms), ranked.",
+          "items": {
+            "$ref": "#/definitions/Pathway"
+          },
+          "type": "array"
+        },
+        "proteins": {
+          "items": {
+            "$ref": "#/definitions/Protein"
+          },
+          "type": "array"
+        },
+        "provenance": {
+          "$ref": "#/definitions/Provenance"
+        },
+        "references": {
+          "items": {
+            "$ref": "#/definitions/Reference"
+          },
+          "type": "array"
+        },
+        "report": {
+          "items": {
+            "$ref": "#/definitions/ReportSection"
+          },
+          "type": "array"
+        },
+        "run": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/RunInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The BioRELAY run the disease data come from (numbers from different runs are not directly comparable)."
+        },
+        "schemaVersion": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/definitions/WorkspaceStatus"
+        },
+        "supportingTerms": {
+          "description": "Non-pathway evidence terms (GO MF/CC, disease maps, phenotypes, tissue expression).",
+          "items": {
+            "$ref": "#/definitions/EnrichedTerm"
+          },
+          "type": "array"
+        },
+        "tagline": {
+          "type": "string"
+        },
+        "therapeutics": {
+          "$ref": "#/definitions/TherapeuticsSummary",
+          "description": "Headline and summary of the Therapeutic relevance section."
+        }
+      },
+      "required": [
+        "abbr",
+        "axes",
+        "candidates",
+        "category",
+        "cohort",
+        "contextNodes",
+        "counts",
+        "description",
+        "drugs",
+        "endpoint",
+        "enrichment",
+        "evidence",
+        "gaps",
+        "generatedAt",
+        "guide",
+        "icon",
+        "id",
+        "implications",
+        "interactions",
+        "introduction",
+        "mechanisms",
+        "methods",
+        "name",
+        "overview",
+        "pathways",
+        "proteins",
+        "provenance",
+        "references",
+        "report",
+        "run",
+        "schemaVersion",
+        "status",
+        "supportingTerms",
+        "tagline",
+        "therapeutics"
+      ],
+      "type": "object"
+    },
+    "Drug": {
+      "additionalProperties": false,
+      "properties": {
+        "approved": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "drug",
+            "category"
+          ],
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "phase": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "targetIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "approved",
+        "phase",
+        "source",
+        "targetIds",
+        "note"
+      ],
+      "type": "object"
+    },
+    "EnrichedTerm": {
+      "additionalProperties": false,
+      "properties": {
+        "displayed": {
+          "type": "boolean"
+        },
+        "group": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "overlap": {
+          "type": "number"
+        },
+        "p": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "proteinIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "score": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "termId": {
+          "type": "string"
+        },
+        "termSize": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "termId",
+        "name",
+        "source",
+        "group",
+        "p",
+        "score",
+        "termSize",
+        "overlap",
+        "proteinIds",
+        "displayed"
+      ],
+      "type": "object"
+    },
+    "EntityKind": {
+      "enum": [
+        "protein",
+        "pathway",
+        "axis",
+        "mechanism",
+        "driver",
+        "outcome",
+        "evidence",
+        "implication",
+        "drug",
+        "gap",
+        "reference",
+        "term"
+      ],
+      "type": "string"
+    },
+    "EntityRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/definitions/EntityKind"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "type": "object"
+    },
+    "EvidenceLink": {
+      "additionalProperties": false,
+      "properties": {
+        "claim": {
+          "type": "string"
+        },
+        "from": {
+          "$ref": "#/definitions/EntityRef"
+        },
+        "gapIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "mark": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "note"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "refs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "rescue": {
+          "type": "boolean"
+        },
+        "rescueNote": {
+          "description": "What the rescue experiment showed (models).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sources": {
+          "description": "Report sentences behind a generated link, verbatim, with their PMIDs and the conditions they were observed under.",
+          "items": {
+            "$ref": "#/definitions/EvidenceSource"
+          },
+          "type": "array"
+        },
+        "studies": {
+          "type": "number"
+        },
+        "to": {
+          "$ref": "#/definitions/EntityRef"
+        },
+        "type": {
+          "$ref": "#/definitions/EvidenceType"
+        }
+      },
+      "required": [
+        "id",
+        "from",
+        "to",
+        "type",
+        "studies",
+        "rescue",
+        "rescueNote",
+        "label",
+        "claim",
+        "refs",
+        "mark",
+        "gapIds"
+      ],
+      "type": "object"
+    },
+    "EvidenceSource": {
+      "additionalProperties": false,
+      "properties": {
+        "conditions": {
+          "description": "Design, species, compartment, stage, intervention, hedging (e.g. \"Mouse · hippocampus · intervention: knockdown → rescue\").",
+          "type": "string"
+        },
+        "refs": {
+          "description": "PMIDs cited in that sentence.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "text": {
+          "description": "The report sentence, verbatim.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "refs",
+        "conditions"
+      ],
+      "type": "object"
+    },
+    "EvidenceType": {
+      "enum": [
+        "experimental",
+        "human",
+        "mixed",
+        "hypothesis"
+      ],
+      "type": "string"
+    },
+    "ExplorerGuide": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "$ref": "#/definitions/GuideView"
+        },
+        "evidenceNote": {
+          "type": "string"
+        },
+        "map": {
+          "$ref": "#/definitions/GuideView"
+        },
+        "proteins": {
+          "$ref": "#/definitions/GuideView"
+        },
+        "proteinsNote": {
+          "type": "string"
+        },
+        "string": {
+          "$ref": "#/definitions/GuideView"
+        }
+      },
+      "required": [
+        "map",
+        "proteins",
+        "evidence",
+        "string",
+        "proteinsNote",
+        "evidenceNote"
+      ],
+      "type": "object"
+    },
+    "FindingTone": {
+      "enum": [
+        "supported",
+        "mixed",
+        "hypothesis",
+        "gap",
+        "neutral"
+      ],
+      "type": "string"
+    },
+    "GapStatus": {
+      "enum": [
+        "Resolved",
+        "Partial",
+        "Not addressed"
+      ],
+      "type": "string"
+    },
+    "GuideView": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "tries": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "focus": {
+                "$ref": "#/definitions/EntityRef"
+              },
+              "label": {
+                "type": "string"
+              },
+              "why": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "why",
+              "focus"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "text",
+        "tries"
+      ],
+      "type": "object"
+    },
+    "Implication": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "$ref": "#/definitions/RichText"
+        },
+        "drugIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "evidenceIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "group": {
+          "$ref": "#/definitions/ImplicationGroup"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/definitions/ImplicationKind"
+        },
+        "mechanismIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "mechanismLinks": {
+          "description": "Mechanism → implication links, each with the evidence link that carries it (null = drug record, no evidence weight).",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "evidenceId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "mechanismId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "mechanismId",
+              "evidenceId"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pathwayIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "proteinIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "refs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "source": {
+          "type": "string"
+        },
+        "tag": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "group",
+        "kind",
+        "tag",
+        "title",
+        "body",
+        "proteinIds",
+        "mechanismIds",
+        "mechanismLinks",
+        "pathwayIds",
+        "drugIds",
+        "evidenceIds",
+        "refs",
+        "source",
+        "note"
+      ],
+      "type": "object"
+    },
+    "ImplicationGroup": {
+      "description": "map = curated implications drawn on the mechanism map; clinical / context / caution = Therapeutic relevance lists.",
+      "enum": [
+        "map",
+        "clinical",
+        "context",
+        "caution"
+      ],
+      "type": "string"
+    },
+    "ImplicationKind": {
+      "enum": [
+        "caution",
+        "model",
+        "explore",
+        "prognostic",
+        "gap",
+        "context",
+        "clinical"
+      ],
+      "type": "string"
+    },
+    "Interaction": {
+      "additionalProperties": false,
+      "properties": {
+        "a": {
+          "type": "string"
+        },
+        "b": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "score": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "a",
+        "b",
+        "score",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "IntroSection": {
+      "additionalProperties": false,
+      "properties": {
+        "caption": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "note": {
+          "description": "Side note shown next to the section.",
+          "enum": [
+            "cohort",
+            "proteins",
+            "caveats",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "paragraphs": {
+          "items": {
+            "$ref": "#/definitions/RichText"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "paragraphs",
+        "caption",
+        "note"
+      ],
+      "type": "object"
+    },
+    "KeyFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "focus": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/EntityRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "text": {
+          "$ref": "#/definitions/RichText"
+        },
+        "title": {
+          "type": "string"
+        },
+        "tone": {
+          "$ref": "#/definitions/FindingTone"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "text",
+        "focus",
+        "tone"
+      ],
+      "type": "object"
+    },
+    "Mechanism": {
+      "additionalProperties": false,
+      "properties": {
+        "axisId": {
+          "type": "string"
+        },
+        "driverIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "evidenceIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "flag": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Tag"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gapIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "marks": {
+          "items": {
+            "$ref": "#/definitions/Tag"
+          },
+          "type": "array"
+        },
+        "outcomeIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "pathwayIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "proteinIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "refs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "relatedTerms": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "p": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "source",
+              "name",
+              "p"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "rescue": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "count": {
+                  "type": "number"
+                },
+                "label": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "count",
+                "label"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "summary": {
+          "$ref": "#/definitions/RichText"
+        },
+        "tags": {
+          "items": {
+            "$ref": "#/definitions/Tag"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "axisId",
+        "title",
+        "subtitle",
+        "summary",
+        "pathwayIds",
+        "proteinIds",
+        "driverIds",
+        "outcomeIds",
+        "evidenceIds",
+        "gapIds",
+        "refs",
+        "tags",
+        "flag",
+        "rescue",
+        "relatedTerms",
+        "marks"
+      ],
+      "type": "object"
+    },
+    "MethodsInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "caveats": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "pipeline": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "detail": {
+                "type": "string"
+              },
+              "step": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "step",
+              "detail"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "sources": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "summary",
+        "pipeline",
+        "caveats",
+        "sources"
+      ],
+      "type": "object"
+    },
+    "Overview": {
+      "additionalProperties": false,
+      "properties": {
+        "brief": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/RichText"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "\"In brief\" paragraph opening the Introduction."
+        },
+        "caveats": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "generated": {
+          "description": "true when the overview text was generated from report data rather than curated.",
+          "type": "boolean"
+        },
+        "keyFindings": {
+          "items": {
+            "$ref": "#/definitions/KeyFinding"
+          },
+          "type": "array"
+        },
+        "takeaway": {
+          "$ref": "#/definitions/RichText"
+        }
+      },
+      "required": [
+        "takeaway",
+        "brief",
+        "generated",
+        "keyFindings",
+        "caveats"
+      ],
+      "type": "object"
+    },
+    "Pathway": {
+      "additionalProperties": false,
+      "properties": {
+        "axisId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "contextProteinIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "detail": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/RichText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "image": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "caption": {
+                  "type": "string"
+                },
+                "src": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "src",
+                "caption"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mechanismIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "p": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "proteinIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "rank": {
+          "type": "number"
+        },
+        "refs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "reportSection": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "score": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "short": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/RichText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "termId": {
+          "type": "string"
+        },
+        "termSize": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "termId",
+        "name",
+        "short",
+        "source",
+        "p",
+        "score",
+        "rank",
+        "proteinIds",
+        "contextProteinIds",
+        "termSize",
+        "summary",
+        "detail",
+        "refs",
+        "image",
+        "axisId",
+        "mechanismIds",
+        "reportSection"
+      ],
+      "type": "object"
+    },
+    "Protein": {
+      "additionalProperties": false,
+      "properties": {
+        "direction": {
+          "enum": [
+            "risk",
+            "protective",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidenceProfile": {
+          "anyOf": [
+            {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label",
+                  "value"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gapIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "hr": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "keyRefs": {
+          "description": "Key papers chosen during curation (PMIDs).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "litCount": {
+          "type": "number"
+        },
+        "litRank": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "mechanismIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "p": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "pathwayIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "refs": {
+          "description": "Supporting literature (PMIDs).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/RichText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "theme": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tier": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "verdict": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "mark": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "mark",
+                "text"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "hr",
+        "p",
+        "direction",
+        "litCount",
+        "litRank",
+        "pathwayIds",
+        "mechanismIds",
+        "summary",
+        "refs",
+        "keyRefs",
+        "evidenceProfile",
+        "verdict",
+        "tier",
+        "theme",
+        "gapIds"
+      ],
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "curation": {
+          "$ref": "#/definitions/CurationInfo",
+          "description": "Present when the mechanism layer was generated from the report by etl/curate_v1.py (LLM + evidence gate)."
+        },
+        "generatedAt": {
+          "type": "string"
+        },
+        "generator": {
+          "type": "string"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "file": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "file"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "sources",
+        "notes",
+        "generatedAt",
+        "generator"
+      ],
+      "type": "object"
+    },
+    "Reference": {
+      "additionalProperties": false,
+      "properties": {
+        "authors": {
+          "type": "string"
+        },
+        "cites": {
+          "items": {
+            "$ref": "#/definitions/EntityRef"
+          },
+          "type": "array"
+        },
+        "design": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "designGroup": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "finding": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "PubMed ID.",
+          "type": "string"
+        },
+        "journal": {
+          "type": "string"
+        },
+        "n": {
+          "description": "Number in the report's reference list.",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "sections": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "year": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "n",
+        "authors",
+        "title",
+        "journal",
+        "year",
+        "design",
+        "designGroup",
+        "finding",
+        "cites",
+        "sections"
+      ],
+      "type": "object"
+    },
+    "ReportBlock": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "$ref": "#/definitions/RichText"
+            },
+            "type": {
+              "const": "p",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "text"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "caption": {
+              "type": "string"
+            },
+            "columns": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "rows": {
+              "items": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "type": {
+              "const": "table",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "caption",
+            "columns",
+            "rows"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ReportSection": {
+      "additionalProperties": false,
+      "properties": {
+        "blocks": {
+          "items": {
+            "$ref": "#/definitions/ReportBlock"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "level": {
+          "type": "number"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "level",
+        "blocks"
+      ],
+      "type": "object"
+    },
+    "ResearchGap": {
+      "additionalProperties": false,
+      "properties": {
+        "answer": {
+          "$ref": "#/definitions/RichText"
+        },
+        "id": {
+          "type": "string"
+        },
+        "question": {
+          "type": "string"
+        },
+        "refs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "scope": {
+          "items": {
+            "$ref": "#/definitions/EntityRef"
+          },
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/definitions/GapStatus"
+        }
+      },
+      "required": [
+        "id",
+        "question",
+        "status",
+        "answer",
+        "scope",
+        "refs"
+      ],
+      "type": "object"
+    },
+    "RichText": {
+      "description": "Text with inline markup: `[[kind:id|label]]` links an entity, `[@PMID]` cites a reference.",
+      "type": "string"
+    },
+    "RunInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "description": "Date the run was designated, when GENERATION.json records it (YYYY-MM-DD).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "directory": {
+          "description": "Results directory the report files came from.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Run id from the results directory's GENERATION.json (e.g. \"R3\"), else the directory name.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "date",
+        "directory"
+      ],
+      "type": "object"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "$ref": "#/definitions/TagKind"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "label"
+      ],
+      "type": "object"
+    },
+    "TagKind": {
+      "enum": [
+        "model",
+        "human",
+        "hypothesis",
+        "untested",
+        "conflict",
+        "gap",
+        "caveat"
+      ],
+      "type": "string"
+    },
+    "TherapeuticsSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "candidatesNote": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "candidatesSummary": {
+          "type": "string"
+        },
+        "caution": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cautionRefs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "clinicalSummary": {
+          "type": "string"
+        },
+        "contextNote": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "contextSummary": {
+          "type": "string"
+        },
+        "headline": {
+          "type": "string"
+        },
+        "summary": {
+          "$ref": "#/definitions/RichText"
+        }
+      },
+      "required": [
+        "headline",
+        "summary",
+        "caution",
+        "cautionRefs",
+        "candidatesSummary",
+        "candidatesNote",
+        "clinicalSummary",
+        "contextSummary",
+        "contextNote"
+      ],
+      "type": "object"
+    },
+    "WorkspaceCounts": {
+      "additionalProperties": false,
+      "properties": {
+        "candidates": {
+          "type": "number"
+        },
+        "cases": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "drugs": {
+          "type": "number"
+        },
+        "gaps": {
+          "type": "number"
+        },
+        "implications": {
+          "type": "number"
+        },
+        "mechanisms": {
+          "type": "number"
+        },
+        "participants": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "pathwaysDisplayed": {
+          "type": "number"
+        },
+        "pathwaysEnriched": {
+          "type": "number"
+        },
+        "proteins": {
+          "type": "number"
+        },
+        "references": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "proteins",
+        "pathwaysEnriched",
+        "pathwaysDisplayed",
+        "references",
+        "participants",
+        "cases",
+        "mechanisms",
+        "implications",
+        "candidates",
+        "drugs",
+        "gaps"
+      ],
+      "type": "object"
+    },
+    "WorkspaceStatus": {
+      "enum": [
+        "curated",
+        "report",
+        "pending"
+      ],
+      "type": "string"
+    }
+  }
+}

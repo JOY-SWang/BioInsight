@@ -1,0 +1,205 @@
+{
+  "$ref": "#/definitions/DiseaseIndex",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "DiseaseIcon": {
+      "enum": [
+        "brain",
+        "joint",
+        "mind",
+        "pancreas",
+        "heart",
+        "neuron",
+        "stroke",
+        "rhythm",
+        "kidney",
+        "pressure",
+        "liver"
+      ],
+      "type": "string"
+    },
+    "DiseaseIndex": {
+      "additionalProperties": false,
+      "properties": {
+        "diseases": {
+          "items": {
+            "$ref": "#/definitions/DiseaseSummary"
+          },
+          "type": "array"
+        },
+        "generatedAt": {
+          "type": "string"
+        },
+        "schemaVersion": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "generatedAt",
+        "diseases"
+      ],
+      "type": "object"
+    },
+    "DiseaseSummary": {
+      "additionalProperties": false,
+      "description": "What the homepage, the disease dropdown and the workspace header need.",
+      "properties": {
+        "abbr": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "category": {
+          "type": "string"
+        },
+        "counts": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/WorkspaceCounts"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "endpoint": {
+          "description": "Exact UKB-PPP endpoint the run analysed.",
+          "type": "string"
+        },
+        "icon": {
+          "$ref": "#/definitions/DiseaseIcon"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "run": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/RunInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The BioRELAY run the disease data come from (numbers from different runs are not directly comparable)."
+        },
+        "status": {
+          "$ref": "#/definitions/WorkspaceStatus"
+        },
+        "tagline": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "abbr",
+        "endpoint",
+        "category",
+        "icon",
+        "status",
+        "tagline",
+        "run",
+        "counts"
+      ],
+      "type": "object"
+    },
+    "RunInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "description": "Date the run was designated, when GENERATION.json records it (YYYY-MM-DD).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "directory": {
+          "description": "Results directory the report files came from.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Run id from the results directory's GENERATION.json (e.g. \"R3\"), else the directory name.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "date",
+        "directory"
+      ],
+      "type": "object"
+    },
+    "WorkspaceCounts": {
+      "additionalProperties": false,
+      "properties": {
+        "candidates": {
+          "type": "number"
+        },
+        "cases": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "drugs": {
+          "type": "number"
+        },
+        "gaps": {
+          "type": "number"
+        },
+        "implications": {
+          "type": "number"
+        },
+        "mechanisms": {
+          "type": "number"
+        },
+        "participants": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "pathwaysDisplayed": {
+          "type": "number"
+        },
+        "pathwaysEnriched": {
+          "type": "number"
+        },
+        "proteins": {
+          "type": "number"
+        },
+        "references": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "proteins",
+        "pathwaysEnriched",
+        "pathwaysDisplayed",
+        "references",
+        "participants",
+        "cases",
+        "mechanisms",
+        "implications",
+        "candidates",
+        "drugs",
+        "gaps"
+      ],
+      "type": "object"
+    },
+    "WorkspaceStatus": {
+      "enum": [
+        "curated",
+        "report",
+        "pending"
+      ],
+      "type": "string"
+    }
+  }
+}
